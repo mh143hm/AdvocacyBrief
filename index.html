@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advocacy Brief Framework</title>
+  <style>
+    :root{
+      --page-w: 210mm;
+      --page-h: 297mm;
+      --pad: 14mm;
+
+      --ink: #111;
+      --muted: #6f6f6f;
+      --line: #d7d7d7;
+      --panel: #f0f0f0;
+      --field-bg: #eef4ff;
+      --field-border: #c7d3ff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background:#fafafa;
+      color:var(--ink);
+      font-family: "Times New Roman", Times, serif;
+      line-height:1.25;
+    }
+
+    .toolbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250,250,250,0.95);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      backdrop-filter: blur(6px);
+    }
+    .toolbar .hint{
+      margin-right:auto;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 12px;
+      color:#444;
+    }
+    button{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid #cfcfcf;
+      border-radius: 8px;
+      background:#fff;
+      cursor:pointer;
+    }
+    button:hover{ background:#f6f6f6; }
+    button.primary{
+      border-color:#9fb2ff;
+      background:#eef4ff;
+    }
+
+    .page{
+      width: min(var(--page-w), 100%);
+      margin: 16px auto 32px;
+      background:#fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      padding: var(--pad);
+    }
+
+    h1{
+      margin: 0 0 10px 0;
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .lead{
+      margin: 2px 0 14px 0;
+      font-size: 16px;
+    }
+
+    
+    /* Student details (more space) */
+    .inline-fields{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 18px;
+      align-items:end;
+      margin: 10px 0 18px 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .inline-fields label{
+      display:grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items:end;
+    }
+    .line-input{
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #222;
+      padding: 4px 6px 2px 6px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 16px;
+      outline:none;
+    }
+    .inline-fields .date label{
+      grid-template-columns: auto 1fr;
+    }
+    @media (max-width: 900px){
+      .inline-fields{ grid-template-columns: 1fr; }
+    }
+
+
+    .section{ margin-top: 12px; border-top: 1px solid transparent; }
+    .section-title{
+      background: var(--panel);
+      padding: 10px 10px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+    }
+
+    .rows{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 66mm 1fr;
+      gap: 10mm;
+      align-items:start;
+    }
+
+    .label{ font-size: 18px; font-weight: 800; }
+    .right{ min-width: 0; }
+
+    .example{
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0 0 6px 0;
+    }
+    .example.inline{ margin-bottom: 4px; }
+    .example ul{ margin: 6px 0 0 18px; padding:0; }
+    .example li{ margin: 4px 0; }
+
+    .field{
+      width: 100%;
+      border: 1px solid var(--field-border);
+      background: var(--field-bg);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: 14px;
+      outline:none;
+    }
+    textarea.field{ min-height: 54px; resize: vertical; }
+
+    .field.sm{ min-height: 44px; }
+    .field.md{ min-height: 70px; }
+    .field.lg{ min-height: 95px; }
+    .field.xl{ min-height: 130px; }
+
+    .subnote{
+      margin-top: 6px;
+      font-size: 12px;
+      color:#555;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    .refs-title{
+      background: var(--panel);
+      padding: 10px 10px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 14px 0 10px 0;
+    }
+
+    @media print{
+      body{ background:#fff; }
+      .toolbar{ display:none; }
+      .page{
+        width: var(--page-w);
+        min-height: var(--page-h);
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        padding: var(--pad);
+      }
+      .field{
+        background: #fff !important;
+        border: 1px solid #999 !important;
+      }
+      textarea.field{ resize:none; }
+    }
+
+    @media (max-width: 900px){
+      .row{ grid-template-columns: 1fr; gap: 8px; }
+      .label{ font-size: 16px; }
+      .example{ font-size: 16px; }
+      .inline-fields{ font-size: 16px; }
+      .line-input{ width: 100%; }
+      .line-input.short{ width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <div class="hint">Tip: Your entries autosave in this browser. Use <strong>Print/PDF</strong> to export.</div>
+    <button class="primary" type="button" id="btnPrint">Print / Save as PDF</button>
+    <button type="button" id="btnClear">Clear all fields</button>
+  </div>
+
+  <main class="page" role="main" aria-label="SPO301 advocacy brief form">
+    <h1>Advocacy Brief Framework</h1>
+<div class="inline-fields" aria-label="Student details">
+      <div class="name">
+        <label>
+          Student name:
+          <input class="line-input" id="studentName" name="studentName" />
+        </label>
+      </div>
+      <div class="date">
+        <label>
+          Date:
+          <input class="line-input" id="date" name="date" />
+        </label>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="s1">
+      <div class="section-title" id="s1">1. Issue</div>
+      <div class="rows">
+        <div class="row">
+          <div class="label">Issue (one sentence)</div>
+          <div class="right">
+            <div class="example inline">e.g., Rising concussion incidence and inconsistent return-to-play decisions in junior collision sport.</div>
+            <textarea class="field md" id="issueSentence" name="issueSentence"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Context/setting (sport, level, organisation)</div>
+          <div class="right">
+            <div class="example inline">e.g., Community rugby league (U16), delivered by volunteer coaches under a state association policy.</div>
+            <textarea class="field md" id="contextSetting" name="contextSetting"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Why it matters now (2–3 dot points)</div>
+          <div class="right">
+            <div class="example">
+              <ul>
+                <li>High participation and high-risk exposure in this cohort.</li>
+                <li>Duty-of-care expectations are increasing and inconsistent practice creates harm.</li>
+                <li>Clear systems reduce risk, improve confidence, and support safe participation.</li>
+              </ul>
+            </div>
+            <textarea class="field md" id="whyMatters" name="whyMatters" placeholder="Write 2–3 dot points (you may use bullet characters • if you wish)."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s2">
+      <div class="section-title" id="s2">2. Stakeholders</div>
+      <div class="rows">
+        <div class="row">
+          <div class="label">Key stakeholder 1 (name/group + role + interest)</div>
+          <div class="right">
+            <div class="example inline">e.g., Coaches (decision-makers) – need clear guidance, training, and escalation pathways.</div>
+            <textarea class="field sm" id="stake1" name="stake1"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Key stakeholder 2 (name/group + role + interest)</div>
+          <div class="right">
+            <div class="example inline">e.g., Parents/guardians – want safety assurance, transparent processes, and timely communication.</div>
+            <textarea class="field sm" id="stake2" name="stake2"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Key stakeholder 3 (name/group + role + interest)</div>
+          <div class="right">
+            <div class="example inline">e.g., Club/association leaders – accountable for governance, compliance, and reputation management.</div>
+            <textarea class="field sm" id="stake3" name="stake3"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s3">
+      <div class="section-title" id="s3">3. Evidence snapshot (3 bullets with attribution)</div>
+      <div class="rows">
+        <div class="row">
+          <div class="label">Evidence bullet 1</div>
+          <div class="right">
+            <div class="example inline">e.g., Concussion is common in collision sports and requires a structured assessment pathway (Author, Year).</div>
+            <textarea class="field sm" id="ev1" name="ev1"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Evidence bullet 2</div>
+          <div class="right">
+            <div class="example inline">e.g., Premature return-to-play increases risk of prolonged symptoms and repeat injury (Author, Year).</div>
+            <textarea class="field sm" id="ev2" name="ev2"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Evidence bullet 3</div>
+          <div class="right">
+            <div class="example inline">e.g., Organisational policy + education improves adherence to safety procedures (Author, Year).</div>
+            <textarea class="field sm" id="ev3" name="ev3"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s4">
+      <div class="section-title" id="s4">4. Recommended Actions (Enable / Mediate / Advocate)</div>
+      <div class="rows">
+        <div class="row">
+          <div class="label">Enable (capacity-building) action</div>
+          <div class="right">
+            <div class="example inline">e.g., Provide coach training + a simple ‘recognise, remove, refer’ checklist and communication script.</div>
+            <textarea class="field md" id="actEnable" name="actEnable"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Mediate (stakeholder-alignment) action</div>
+          <div class="right">
+            <div class="example inline">e.g., Agree a shared return-to-play protocol with coaches, parents, and allied health partners.</div>
+            <textarea class="field md" id="actMediate" name="actMediate"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">Advocate (system-level) action</div>
+          <div class="right">
+            <div class="example inline">e.g., Propose association-wide minimum standards + reporting requirements for junior concussion management.</div>
+            <textarea class="field md" id="actAdvocate" name="actAdvocate"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s5">
+      <div class="section-title" id="s5">5. Risk / Duty-of-Care considerations</div>
+      <div class="rows">
+        <div class="row">
+          <div class="label">Key risks and controls (2–3 dot points)</div>
+          <div class="right">
+            <div class="example">
+              <ul>
+                <li>Safety and escalation thresholds (e.g., ‘recognise and remove’).</li>
+                <li>Safeguarding / consent / privacy considerations.</li>
+                <li>Documentation, compliance, and liability controls.</li>
+              </ul>
+            </div>
+            <textarea class="field lg" id="riskControls" name="riskControls" placeholder="Write 2–3 dot points (you may use bullet characters • if you wish)."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="s6">
+      <div class="section-title" id="s6">6. KPIs / Evaluation indicators</div>
+      <div class="rows">
+        <div class="row">
+          <div class="label">KPI 1 (Process) – how delivery is tracked</div>
+          <div class="right">
+            <div class="example inline">e.g., % coaches completing training within 8 weeks.</div>
+            <textarea class="field sm" id="kpi1" name="kpi1"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">KPI 2 (Output) – what is produced/used</div>
+          <div class="right">
+            <div class="example inline">e.g., # concussion checklists completed and logged per round.</div>
+            <textarea class="field sm" id="kpi2" name="kpi2"></textarea>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">KPI 3 (Outcome) – what changes for people/system</div>
+          <div class="right">
+            <div class="example inline">e.g., Reduced repeat concussion events; improved time-to-clearance consistency.</div>
+            <textarea class="field sm" id="kpi3" name="kpi3"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="refs">
+      <div class="refs-title" id="refs">References (APA7) — only sources cited above</div>
+      <div class="row">
+        <div class="label"></div>
+        <div class="right">
+          <div class="example inline">List APA7 references here…</div>
+          <textarea class="field xl" id="references" name="references"></textarea>
+          <div class="subnote">Note: If you plan to submit, export using Print → “Save as PDF”.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const KEY = "spo301_advocacy_brief_v1";
+      const fields = Array.from(document.querySelectorAll("input, textarea")).filter(el => el.id);
+
+      function load(){
+        try{
+          const raw = localStorage.getItem(KEY);
+          if(!raw) return;
+          const data = JSON.parse(raw);
+          fields.forEach(el => { if(Object.prototype.hasOwnProperty.call(data, el.id)) el.value = data[el.id] ?? ""; });
+        }catch(e){}
+      }
+
+      function save(){
+        const data = {};
+        fields.forEach(el => data[el.id] = el.value);
+        try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+      }
+
+      function clearAll(){
+        if(!confirm("Clear all fields? This will remove saved values in this browser.")) return;
+        fields.forEach(el => el.value = "");
+        try{ localStorage.removeItem(KEY); }catch(e){}
+      }
+
+      let t = null;
+      fields.forEach(el => el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(save, 250); }));
+      document.getElementById("btnPrint").addEventListener("click", () => window.print());
+      document.getElementById("btnClear").addEventListener("click", clearAll);
+      load();
+    })();
+  </script>
+</body>
+</html>
